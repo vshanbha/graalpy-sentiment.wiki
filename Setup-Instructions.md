@@ -90,14 +90,23 @@
    
 ## Usage
 
-To analyze sentiment, send a GET request to the `/analyze` endpoint with a JSON body containing the text. For example:
+To analyze sentiment, send a GET request to the `/analyze` endpoint with the `text` request parameter containing the text. For example:
 
 ```
 http://localhost:8080/analyze?text=I love programming!
-
 ```
 
-The response will include the sentiment score and classification.
+There is also a POST endpoint that expects the text as the request body:
+
+```
+curl -X POST -H "Content-Type: text/plain" -d "I love programming!" http://localhost:8080/analyze
+```
+
+The response will include the sentiment score and classification provided as a JSON output:
+
+```
+{"score": 0.625, "classification": "positive"}
+```
 
 ## Docker Instructions
 
