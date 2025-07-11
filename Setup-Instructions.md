@@ -10,7 +10,7 @@
 1. **Clone the repository:**
 
    ```
-   git clone 
+   git clone <repository-url>
    
    cd sentiment-analysis-app
    ```
