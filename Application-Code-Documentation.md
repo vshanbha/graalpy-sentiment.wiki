@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document provides an overview of the sentiment analysis project, its structure, and key components. It is intended to help developers understand the code base and contribute effectively.
+This document provides an overview of the sentiment analysis application, its structure, and key components. It is intended to help developers understand the code base and contribute effectively.
 
 ## Project Structure
 
