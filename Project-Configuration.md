@@ -2,9 +2,22 @@
 
 The default application properties are included in the source file [application.properties](../blob/main/src/main/resources/application.properties)
 
-This is a Spring Boot project, so most standard configurations associated with Spring Boot and relevant to this project should just work. 
+This is a Spring Boot application, so most standard configurations associated with Spring Boot and relevant to this project should just work. 
+External `application.properties` file may be specified as follows
 
-More details may be found in [Spring Documentation](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html)
+1. For Jar deployment:
+
+```
+java -jar target/graalpy-sentiment-<version>.jar --spring.config.location=/path/to/directory/application.properties
+```
+
+2. For Executable deployment: 
+
+```
+./graalpy-sentiment -Dspring.config.location=/path/to/directory/application.properties
+```
+
+More details about application configuration may be found in [Spring Documentation](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html)
 
 ### Python Code
 
@@ -48,3 +61,14 @@ e.g. when using the native build executable `graalpy-sentiment` the port number 
 graalpy-sentiment -Dserver.port=5000
 ```
 
+### Logging 
+
+The standard Spring Boot logging configuration should work as is. The recommended way is to specify relevant properties in a custom `application.properties` file. Command line arguments can also be used.
+
+e.g. Specifying Java system properties `-Dlogging.level.org.springframework.web=debug -Dlogging.file.name=out.log` at startup with the executable causes the Logs to run at `DEBUG` level for all classes under the package `org.springframework.web` and the log output is directed to the log file `out.log`
+
+```
+./graalpy-sentiment -Dlogging.level.org.springframework.web=debug -Dlogging.file.name=out.log
+```
+
+More details about customisation of logging can be found on the [Spring Boot Logging page](https://docs.spring.io/spring-boot/how-to/logging.html)
