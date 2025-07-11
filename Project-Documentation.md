@@ -4,6 +4,23 @@
 
 This document provides an overview of the sentiment analysis project, its structure, and key components. It is intended to help developers understand the code base and contribute effectively.
 
+## Project Structure
+
+```
+sentiment-analysis-app
+├── src
+│   └── main
+│       ├── java
+│       │   └── com
+│       │       └── example
+│       │           └── SentimentAnalysisController.java
+│       └── resources
+│           ├── application.properties
+│           └── sentiment_analysis.py
+├── pom.xml
+└── README.md
+```
+
 ## Key Files and Components
 
 ### 1. `SentimentAnalysisController.java`
