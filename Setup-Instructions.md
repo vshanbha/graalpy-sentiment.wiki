@@ -37,10 +37,16 @@
    pip install -r requirements.txt
    ```
    
-   We can now run the python script inside the venv:
+   We can now run the Python script inside the venv:
    
    ```
-   python src/main/resources/sentiment_analysis.py
+   python src/main/resources/sentiment_analysis_api.py
+   ```
+   
+   This command starts a Flask API server in dev mode, running on http://127.0.0.1:5000. The API can be tested using Curl or other utilities.
+
+   ```
+   curl -X POST -H "Content-Type: text/plain" -d "I love programming!" http://localhost:5000/analyze
    ```
 
    The Java application uses Graalpy to run the Python part, so the venv is not used at all. However, it helps in editing and testing the Python code independent of the Java dependencies, and it's much faster to work with Python this way. 
@@ -74,7 +80,7 @@
 
 5. **Access the API:**
 
-   The API will be available at `http://localhost:8080/analyze` (or the port specified in `application.properties`). We can send a POST request with the text to analyse.
+   The API will be available at `http://localhost:8080/analyze` (or the port specified in `application.properties`). We can send a GET or POST request with the text to analyse.
    
 6. **Creating native executable:**
 
