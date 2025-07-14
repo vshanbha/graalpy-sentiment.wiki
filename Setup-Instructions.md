@@ -12,7 +12,7 @@
    ```
    git clone <repository-url>
    
-   cd sentiment-analysis-app
+   cd graalpy-sentiment
    ```
 
 2. **Optional: Install Python dependencies:**
@@ -34,7 +34,7 @@
    Therefore, we need to install it.  We can do this using pip:
 
    ```
-   pip install textblob
+   pip install -r requirements.txt
    ```
    
    We can now run the python script inside the venv:
@@ -43,7 +43,7 @@
    python src/main/resources/sentiment_analysis.py
    ```
 
-   The Java application uses Graalpy to run the Python part so the venv is not used at all. However it helps in editing and testing the Python code independent of the Java dependencies and its much faster to work with Python this way. 
+   The Java application uses Graalpy to run the Python part, so the venv is not used at all. However, it helps in editing and testing the Python code independent of the Java dependencies, and it's much faster to work with Python this way. 
    
    
 3. **Build the Java application:**
@@ -62,7 +62,7 @@
    java -jar graalpy-sentiment-<version>.jar
    ```
    
-   Remember to replace the <version> place holder with the actual version number.
+   Remember to replace the <version> placeholder with the actual version number.
 
 4. **Run the application:**
 
@@ -74,23 +74,23 @@
 
 5. **Access the API:**
 
-   The API will be available at `http://localhost:8080/analyze` (or the port specified in `application.properties`). We can send a POST request with the text to analyze.
+   The API will be available at `http://localhost:8080/analyze` (or the port specified in `application.properties`). We can send a POST request with the text to analyse.
    
 6. **Creating native executable:**
 
-   We can run create a native executable file using the GraalVM. We need to ensure that we have the [GraalVM](https://www.oracle.com/uk/java/technologies/downloads/#graalvmjava24) installed on our build machine. Note that GraalVM native executable only works on the platform on which we built the executable.
+   We can create a native executable file using the GraalVM. We need to ensure that we have the [GraalVM](https://www.oracle.com/uk/java/technologies/downloads/#graalvmjava24) installed on our build machine. Note that the GraalVM native executable only works on the platform on which we built the executable.
    
-   The native image build command itself is already included into the `pom.xml` courtesy Spring Boot:
+   The native image build command itself is already included in the `pom.xml` courtesy of Spring Boot:
    
    ```
    mvn -Pnative native:compile
    ```
 
-   This produces a executable named `graalpy-sentiment` in the target folder. The compilation takes much longer time the jar compilation.
+   This produces an executable named `graalpy-sentiment` in the target folder. The compilation takes much longer than the jar compilation.
    
 ## Usage
 
-To analyze sentiment, send a GET request to the `/analyze` endpoint with the `text` request parameter containing the text. For example:
+To analyse sentiment, send a GET request to the `/analyze` endpoint with the `text` request parameter containing the text. For example:
 
 ```
 http://localhost:8080/analyze?text=I love programming!
