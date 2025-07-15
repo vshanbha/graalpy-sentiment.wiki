@@ -46,9 +46,9 @@ Example config:
 ```yaml
 spring.security.user.name: ${APP_USER}
 spring.security.user.password: ${APP_PASSWORD}
+```
 
-
-📚 References
+## 📚 References
 - Spring Security Basic Auth: https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/basic.html
 
 Spring Boot Externalized Configuration: https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.external-config
