@@ -1,5 +1,3 @@
-# 🔐 Authentication Strategy Discussion
-
 ## ✅ Summary
 
 This note captures the decision-making process and rationale for choosing a **Basic Authentication strategy** for the PoC implementation of the sentiment analysis backend service.
