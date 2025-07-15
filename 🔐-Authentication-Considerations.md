@@ -51,7 +51,7 @@ spring.security.user.password: ${APP_PASSWORD}
 ## 📚 References
 - Spring Security Basic Auth: https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/basic.html
 
-Spring Boot Externalized Configuration: https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.external-config
+- Spring Boot Externalized Configuration: https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.external-config
 
-RFC 7617 – Basic Authentication Scheme: https://datatracker.ietf.org/doc/html/rfc7617
+- RFC 7617 – Basic Authentication Scheme: https://datatracker.ietf.org/doc/html/rfc7617
 
