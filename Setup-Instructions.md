@@ -46,7 +46,7 @@
    flask run --host=0.0.0.0 --port=8080
    ```
    
-   This command starts a Flask API server in dev mode, running on http://127.0.0.1:5000. The API can be tested using Curl or other utilities.
+   This command starts a Flask API server in dev mode, running on http://127.0.0.1:8080. The API can be tested using Curl or other utilities.
 
    ```
    curl -X POST -H "Content-Type: text/plain" -d "I love programming!" http://localhost:5000/analyze
