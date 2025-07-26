@@ -64,14 +64,21 @@
    ```
    
    This creates the executable jar inside the target directory. The jar would be named as graalpy-sentiment-<version>.jar
-   
+   Next, we need a username and password for basic auth purposes. 
+   The jar includes a utility that will generate a compatible bcrypt password in the specified folder. \
+   We are already using the `.test-secrets` for unit testing so we can use the same folder:
+
+   ```
+   mvn exec:java -Dexec.mainClass="com.example.util.GenerateTestSecrets" -Dexec.args=".test-secrets/application.properties secret123"
+   ```
+
    Now the jar can be executed as:
    
    ```
-   java -jar graalpy-sentiment-<version>.jar
+   java -jar graalpy-sentiment-<version>.jar --spring.config.location=.test-secrets/
    ```
    
-   Remember to replace the <version> placeholder with the actual version number.
+   Remember to replace the <version> placeholder with the actual version number and modify the `spring.config.location` if not using the `.test-secrets` folder
 
 4. **Run the application:**
 
