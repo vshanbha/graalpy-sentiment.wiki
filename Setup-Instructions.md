@@ -43,7 +43,7 @@
    export FLASK_APP=src/main/resources/sentiment_analysis_api.py
    export API_USERNAME=admin
    export API_PASSWORD=secret123
-   flask run --host=0.0.0.0
+   flask run
    ```
    
    This command starts a Flask API server in dev mode, running on http://127.0.0.1:5000. The API can be tested using Curl or other utilities.
