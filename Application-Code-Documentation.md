@@ -43,11 +43,7 @@ This JMeter script is used to perform load testing on the sentiment analysis end
 
 This CSV file contains a list of sample sentiment texts used by the JMeter script for load testing.
 
-### 6. `resource-config.json`
-
-This file configures which resources should be included in the GraalVM native image. In this case, it includes relevant `.py` files.
-
-### 7. `reachability-metadata.json`
+### 6. `reachability-metadata.json`
 
 This file contains resources that are required by the application at runtime and are made available through resources or reflection and thus not obvious for the GraalVM compiler. To provide hints to the compiler we generate this file using `native-image-agent`
 
