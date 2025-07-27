@@ -17,7 +17,7 @@
 
 2. **Optional: Install Python dependencies:**
 
-   This step is completely optional. However, if we want to modify the python code then it's a good idea to have a virtual environment for our Python project to manage dependencies:
+   This step is completely optional. However, if we want to modify the Python code, then it's a good idea to have a virtual environment for our Python project to manage dependencies:
 
    ```
    python3 -m venv .venv
@@ -66,7 +66,7 @@
    This creates the executable jar inside the target directory. The jar would be named as graalpy-sentiment-<version>.jar
    Next, we need a username and password for basic auth purposes. 
    The jar includes a utility that will generate a compatible bcrypt password in the specified folder. \
-   We are already using the `.test-secrets` for unit testing so we can use the same folder:
+   We are already using the `.test-secrets` for unit testing, so we can use the same folder:
 
    ```
    mvn exec:java -Dexec.mainClass="com.example.util.GenerateTestSecrets" -Dexec.args=".test-secrets/application.properties secret123"
@@ -91,8 +91,20 @@
 5. **Access the API:**
 
    The API will be available at `http://localhost:8080/analyze` (or the port specified in `application.properties`). We can send a GET or POST request with the text to analyse.
+
+6. **GraalVM runtime optimizations**
+
+   In order to truly unleash the power of the GraalVM + GraalPy optimizations we need to ensure that the `reachability-metadata.json` is properly filled out with information on all runtime dependencies relevant to GraalVM's AOT compilation.
+   Spring generates a lot of beans at runtime, which may not be present in the `reachability-metadata.json`, and in turn would cause the APIs to run slower. This happens every time new code gets added (e.g. new classes, new library dependencies) as the metadata will become out of date.
+   If new code was added, we need to update the metadata file:
    
-6. **Creating native executable:**
+   ```
+   $GRAALVM_HOME/bin/java -agentlib:native-image-agent=config-output-dir=src/main/resources/META-INF/native-image/com.example/graalpy-sentiment -jar target/graalpy-sentiment-<version>.jar
+   ```
+   
+   This will regenerate the metadata file (`reachability-metadata.json`) and then future builds will be optimized.
+
+7. **Creating native executable:**
 
    We can create a native executable file using the GraalVM. We need to ensure that we have the [GraalVM](https://www.oracle.com/uk/java/technologies/downloads/#graalvmjava24) installed on our build machine. Note that the GraalVM native executable only works on the platform on which we built the executable.
    
