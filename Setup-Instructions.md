@@ -75,15 +75,13 @@
    ```
 
 5.  **Run the application:**
-
    Now the jar can be executed as:
    
    ```
    java -jar graalpy-sentiment-<version>.jar --spring.config.location=.test-secrets/
    ```
    
-   Remember to replace the <version> placeholder with the actual version number and modify the `spring.config.location` if not using the `.test-secrets` folder
-
+   Remember to replace the <version> placeholder with the actual version number and modify the `spring.config.location` if not using the `.test-secrets` folder. 
    We can also run the Spring Boot application using:
    
    ```
