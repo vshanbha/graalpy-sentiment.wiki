@@ -90,11 +90,11 @@
    mvn spring-boot:run
    ```
 
-5. **Access the API:**
+6. **Access the API:**
 
    The API will be available at `http://localhost:8080/analyze` (or the port specified in `application.properties`). We can send a GET or POST request with the text to analyse.
 
-6. **GraalVM runtime optimizations**
+7. **GraalVM runtime optimizations**
 
    In order to truly unleash the power of the GraalVM + GraalPy optimizations we need to ensure that the `reachability-metadata.json` is properly filled out with information on all runtime dependencies relevant to GraalVM's AOT compilation.
    Spring generates a lot of beans at runtime, which may not be present in the `reachability-metadata.json`, and in turn would cause the APIs to run slower. This happens every time new code gets added (e.g. new classes, new library dependencies) as the metadata will become out of date.
@@ -106,7 +106,7 @@
    
    This will regenerate the metadata file (`reachability-metadata.json`) and then future builds will be optimized.
 
-7. **Creating native executable:**
+8. **Creating native executable:**
 
    We can create a native executable file using the GraalVM. We need to ensure that we have the [GraalVM](https://www.oracle.com/uk/java/technologies/downloads/#graalvmjava24) installed on our build machine. Note that the GraalVM native executable only works on the platform on which we built the executable.
    
