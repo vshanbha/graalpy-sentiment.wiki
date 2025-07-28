@@ -74,7 +74,7 @@
    mvn exec:java -Dexec.mainClass="com.example.util.GenerateTestSecrets" -Dexec.args=".test-secrets/application.properties secret123"
    ```
 
-5.  **Run the application:**
+5.  **Run the Application:**
    Now the jar can be executed as:
    
    ```
