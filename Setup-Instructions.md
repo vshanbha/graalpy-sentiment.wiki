@@ -83,12 +83,7 @@
    java -jar graalpy-sentiment-<version>.jar --spring.config.location=.test-secrets/
    ```
    
-   Remember to replace the <version> placeholder with the actual version number and modify the `spring.config.location`, when not using the `.test-secrets` folder. 
-   We can also run the Spring Boot application using:
-   
-   ```
-   mvn spring-boot:run  --spring.config.location=.test-secrets/
-   ```
+   Remember to replace the <version> placeholder with the actual version number and modify the `spring.config.location` when not using the `.test-secrets` folder. 
    
 6. **Access the API:**
 
